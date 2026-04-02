@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 0 75% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 20% 96%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 0 20% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 0 20% 96%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 20% 90%;
+    --input: 0 20% 90%;
+    --ring: 0 75% 45%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 26%;
+    --sidebar-primary: 0 75% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 20% 96%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 0 20% 91%;
+    --sidebar-ring: 0 75% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: white;
+  }
+}
+
+/* Focus Styles */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #B82828;
+  outline-offset: 2px;
+}
+
+/* Card Hover Effect */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Gradient Background */
+.bg-gradient-red {
+  background: linear-gradient(135deg, #B82828 0%, #D44040 100%);
+}
+
+/* Status Badge Colors */
+.status-hadir {
+  @apply bg-green-500 text-white;
+}
+
+.status-izin {
+  @apply bg-yellow-500 text-white;
+}
+
+.status-sakit {
+  @apply bg-blue-500 text-white;
+}
+
+.status-alpha {
+  @apply bg-red-500 text-white;
+}
+
+.status-pending {
+  @apply bg-yellow-500 text-white;
+}
+
+.status-validated {
+  @apply bg-green-500 text-white;
+}
+
+.status-rejected {
+  @apply bg-red-500 text-white;
+}

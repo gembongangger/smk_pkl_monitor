@@ -1,0 +1,64 @@
+/* App-specific styles for PKL Monitoring System */
+
+/* Ensure full height layout */
+#root {
+  min-height: 100vh;
+}
+
+/* Smooth transitions for all interactive elements */
+button, a, input, textarea, select {
+  transition: all 0.2s ease;
+}
+
+/* Custom button hover states */
+.btn-primary {
+  @apply bg-[#B82828] text-white;
+}
+
+.btn-primary:hover {
+  @apply bg-[#9A2020];
+}
+
+/* Table styles */
+.table-responsive {
+  overflow-x: auto;
+}
+
+/* Dialog/Modal overlay */
+.dialog-overlay {
+  @apply fixed inset-0 bg-black/50 z-50;
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+/* Page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .sidebar {
+    @apply fixed inset-y-0 left-0 z-40 transform -translate-x-full;
+  }
+  
+  .sidebar.open {
+    @apply translate-x-0;
+  }
+}
